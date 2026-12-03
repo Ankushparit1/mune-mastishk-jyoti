@@ -1,0 +1,59 @@
+{
+  "title": "Mune, Mastishk aur Jyoti",
+  "settings": {
+    "roundSeconds": 90,
+    "wrongCooldownSeconds": 5,
+    "maxPlayers": 20,
+    "showSourceHint": true
+  },
+  "shlokas": [
+    {
+      "source": "Bhagavad Gita 2.47",
+      "lines": [
+        "कर्मण्येवाधिकारस्ते",
+        "मा फलेषु कदाचन ।",
+        "मा कर्मफलहेतुर्भूः",
+        "मा ते सङ्गोऽस्त्वकर्मणि ॥"
+      ],
+      "meaning": {
+        "en": "You have a right only to your actions, never to their fruits. Let not the fruit of action be your motive, nor let yourself be attached to inaction."
+      }
+    },
+    {
+      "source": "Bhagavad Gita 4.7",
+      "lines": [
+        "यदा यदा हि धर्मस्य",
+        "ग्लानिर्भवति भारत ।",
+        "अभ्युत्थानमधर्मस्य",
+        "तदात्मानं सृजाम्यहम् ॥"
+      ],
+      "meaning": {
+        "en": "Whenever righteousness declines and unrighteousness rises, O Bharata, then I manifest Myself."
+      }
+    },
+    {
+      "source": "Hitopadesha",
+      "lines": [
+        "विद्या ददाति विनयं",
+        "विनयाद्याति पात्रताम् ।",
+        "पात्रत्वाद्धनमाप्नोति",
+        "धनाद्धर्मं ततः सुखम् ॥"
+      ],
+      "meaning": {
+        "en": "Knowledge gives humility; from humility comes worthiness; from worthiness one gains wealth; from wealth comes righteous living, and from that, happiness."
+      }
+    },
+    {
+      "source": "Deepa Stotra",
+      "lines": [
+        "शुभं करोति कल्याणम्",
+        "आरोग्यं धनसम्पदा ।",
+        "शत्रुबुद्धिविनाशाय",
+        "दीपज्योतिर्नमोऽस्तु ते ॥"
+      ],
+      "meaning": {
+        "en": "Salutations to the light of the lamp, which brings auspiciousness, well-being, health and prosperity, and destroys hostile thoughts."
+      }
+    }
+  ]
+}
