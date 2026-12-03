@@ -201,7 +201,7 @@
       html = `
       <section class="lobby">
         <div class="join-card card">
-          <h1 class="title">Mune, Mastishk aur Jyoti</h1>
+          <h1 class="title">Mune, Mastishk and Jyoti</h1>
           <p class="subtitle">Scan to join · ${TOTAL} shlokas · up to ${MAX_PLAYERS} players</p>
           <div id="qr" class="qr"></div>
           <div class="roomcode">Room <b>${G.room}</b></div>

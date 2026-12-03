@@ -21,7 +21,7 @@
     app.innerHTML = `
       <section class="join card">
         <div class="diya-wrap">${MMJ.diyaSVG(0)}</div>
-        <h1 class="title">Mune, Mastishk aur Jyoti</h1>
+        <h1 class="title">Mune, Mastishk and Jyoti</h1>
         <p class="subtitle">Arrange the shloka · share the light</p>
         ${msg ? `<p class="error">${MMJ.esc(msg)}</p>` : ''}
         <form id="joinForm" autocomplete="off">

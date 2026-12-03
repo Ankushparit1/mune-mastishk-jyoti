@@ -1,4 +1,4 @@
-# 🪔 Mune, Mastishk aur Jyoti
+# 🪔 Mune, Mastishk and Jyoti
 
 A live *bauddhik* (intellectual) game for adults. Up to **20 players** play at the same time on their phones after scanning a QR code.
 
