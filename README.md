@@ -1,8 +1,8 @@
-# 🪔 Mune, Mastishk and Jyoti
+# 🪔 Manmastishka and Jyoti
 
 A live *bauddhik* (intellectual) game for adults. Up to **20 players** play at the same time on their phones after scanning a QR code.
 
-**Mune** (the sage's shloka) → **Mastishk** (the mind arranges it) → **Jyoti** (the light of knowledge is shared)
+**Manmastishka (मन-मस्तिष्क)**, the mind arranges the shloka → **Jyoti (ज्योति)**, the light of knowledge is shared
 
 ## ▶ Play
 

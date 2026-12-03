@@ -1,5 +1,5 @@
 {
-  "title": "Mune, Mastishk and Jyoti",
+  "title": "Manmastishka and Jyoti",
   "settings": {
     "roundSeconds": 90,
     "wrongCooldownSeconds": 5,
@@ -206,19 +206,6 @@
     "moral": {
       "hi": "ज्ञान बाँटने से बढ़ता है। हर श्लोक जिसे किसी एक ने सजाया, उसका प्रकाश सबको मिला — यही इस खेल का सार है।",
       "en": "Knowledge grows when it is shared. Every shloka arranged by one of us lit the lamp for all — that is the heart of this game."
-    },
-    "quotes": [
-      {
-        "by": "Swami Vivekananda",
-        "hi": "मनुष्य में पहले से ही विद्यमान पूर्णता की अभिव्यक्ति ही शिक्षा है।",
-        "en": "Education is the manifestation of the perfection already in man."
-      },
-      {
-        "by": "Swami Vivekananda (from the Katha Upanishad)",
-        "sa": "उत्तिष्ठत जाग्रत प्राप्य वरान्निबोधत ।",
-        "hi": "उठो, जागो, और लक्ष्य प्राप्त होने तक मत रुको।",
-        "en": "Arise, awake, and stop not till the goal is reached."
-      }
-    ]
+    }
   }
 }

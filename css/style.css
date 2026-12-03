@@ -177,3 +177,5 @@ summary { cursor: pointer; color: var(--saffron); font-weight: 600; }
 .q-en { font-style: italic; color: var(--muted); font-size: clamp(.95rem, 3.4vw, 1.2rem); }
 .quote footer { color: var(--saffron); font-weight: 600; margin-top: 6px; }
 .player .finale-msg { text-align: center; }
+
+.title-deva { font-family: var(--deva); color: var(--saffron); text-align: center; font-size: clamp(1.1rem, 4vw, 1.6rem); margin: -4px 0 6px; }
