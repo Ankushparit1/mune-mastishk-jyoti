@@ -132,7 +132,7 @@
           ${s.source ? `<div class="source center">${MMJ.esc(s.source)}</div>` : ''}
           <p class="hint">Drag the lines (or use ▲▼) into the correct order</p>
           <ol id="tiles" class="tiles">
-            ${s.tiles.map((t) => `<li class="tile" data-id="${MMJ.esc(t.id)}"><span class="grip">⋮⋮</span><span class="txt">${MMJ.esc(t.text)}</span><span class="arrows"><button type="button" class="up" aria-label="Move up">▲</button><button type="button" class="dn" aria-label="Move down">▼</button></span></li>`).join('')}
+            ${s.tiles.map((t) => `<li class="tile" data-id="${MMJ.esc(t.id)}"><span class="grip">⋮⋮</span><span class="txt">${MMJ.lineHTML(t.text, t.roman)}</span><span class="arrows"><button type="button" class="up" aria-label="Move up">▲</button><button type="button" class="dn" aria-label="Move down">▼</button></span></li>`).join('')}
           </ol>
           <button class="btn big submit" id="submitBtn">✔ Submit</button>
           <p class="feedback" id="feedback"></p>
@@ -157,7 +157,7 @@
           <div class="oil-label">Oil ${Math.round(s.oil)}% · light shared with all</div>
           <div class="card shloka-card">
             <div class="source">${MMJ.esc(r.source || '')}</div>
-            <div class="shloka">${r.lines.map((l) => `<div>${MMJ.esc(l)}</div>`).join('')}</div>
+            <div class="shloka">${MMJ.shlokaHTML(r.lines, r.roman)}</div>
             <div class="meaning">${MMJ.meaningHTML(r.meaning)}</div>
           </div>
           <p class="muted center small">${s.isLast ? 'The final light is coming…' : 'Next shloka coming soon…'}</p>

@@ -154,3 +154,13 @@ summary { cursor: pointer; color: var(--saffron); font-weight: 600; }
   .lobby, .round-body, .finale-grid { grid-template-columns: 1fr; }
   .host .diya { width: 180px; height: 180px; }
 }
+
+/* ----- pronunciation line under each Sanskrit line ----- */
+.tile .txt { display: flex; flex-direction: column; gap: 2px; }
+.tile .roman { font-family: var(--ui); font-size: clamp(.8rem, 3.3vw, .95rem); color: #8a5a32; font-style: italic; line-height: 1.3; }
+.tiles.static .tile .txt { align-items: center; }
+.tiles.static .tile .roman { font-size: 1rem; }
+.sl-line { margin-bottom: 6px; }
+.sl-line .deva, .sl-line .roman { display: block; }
+.shloka .roman { font-family: var(--ui); font-size: clamp(.85rem, 3.4vw, 1.05rem); font-style: italic; color: var(--muted); line-height: 1.3; }
+.host .shloka .roman { font-size: 1.1rem; }

@@ -68,12 +68,12 @@
       players: Object.entries(G.players).map(([pid, p]) => ({ pid, name: p.name, wins: p.wins }))
     };
     if (G.phase === 'arranging') {
-      s.tiles = G.tiles.map((t) => ({ id: t.id, text: t.text }));
+      s.tiles = G.tiles.map((t) => ({ id: t.id, text: t.text, roman: t.roman }));
       s.remainingMs = Math.max(0, G.deadline - Date.now());
       if (SHOW_SOURCE) s.source = cur().source;
     } else if (G.phase === 'reveal') {
       s.winner = G.winner;
-      s.reveal = { lines: cur().lines, meaning: cur().meaning, source: cur().source };
+      s.reveal = { lines: cur().lines, roman: cur().roman, meaning: cur().meaning, source: cur().source };
       s.isLast = G.round >= TOTAL;
     } else if (G.phase === 'finished') {
       s.history = G.history;
@@ -126,8 +126,9 @@
   }
 
   // ---------- game flow ----------
-  function shuffledTiles(lines) {
-    const tiles = lines.map((text) => ({ id: MMJ.rid(6), text }));
+  function shuffledTiles(sh) {
+    const lines = sh.lines;
+    const tiles = lines.map((text, i) => ({ id: MMJ.rid(6), text, roman: (sh.roman || [])[i] || '' }));
     if (tiles.length < 2) return tiles;
     let a;
     do {
@@ -141,7 +142,7 @@
     if (G.round >= TOTAL) return finish();
     G.round++;
     G.phase = 'arranging';
-    G.tiles = shuffledTiles(cur().lines);
+    G.tiles = shuffledTiles(cur());
     G.deadline = Date.now() + ROUND_MS;
     G.winner = null; G.attempts = 0;
     for (const k in cooldown) delete cooldown[k];
@@ -221,7 +222,7 @@
         <div class="round-body">
           <div class="card tiles-preview">
             <p class="muted">Arrange in the correct order on your phone:</p>
-            <ol class="tiles static">${G.tiles.map((t) => `<li class="tile">${MMJ.esc(t.text)}</li>`).join('')}</ol>
+            <ol class="tiles static">${G.tiles.map((t) => `<li class="tile"><span class="txt">${MMJ.lineHTML(t.text, t.roman)}</span></li>`).join('')}</ol>
             <p class="muted small">Attempts so far: ${G.attempts}</p>
           </div>
           <div class="side">
@@ -239,7 +240,7 @@
         <div class="round-body">
           <div class="card shloka-card">
             <div class="source">${MMJ.esc(cur().source || '')}</div>
-            <div class="shloka">${cur().lines.map((l) => `<div>${MMJ.esc(l)}</div>`).join('')}</div>
+            <div class="shloka">${MMJ.shlokaHTML(cur().lines, cur().roman)}</div>
             <div class="meaning">${w ? `<div class="reader">📖 ${MMJ.esc(w.name)}, please read the meaning aloud</div>` : ''}${MMJ.meaningHTML(cur().meaning)}</div>
           </div>
           <div class="side">
@@ -263,7 +264,7 @@
             <ol class="history">${G.history.map((h) => `<li>${MMJ.esc(h.source || 'Shloka ' + h.round)} — <span class="muted">${h.winner ? MMJ.esc(h.winner) : 'shared'}</span></li>`).join('')}</ol></div>
         </div>
         <div class="card all-shlokas"><h3>All shlokas & meanings</h3>
-          ${SH.map((s) => `<details><summary>${MMJ.esc(s.source || '')}</summary><div class="shloka small">${s.lines.map((l) => `<div>${MMJ.esc(l)}</div>`).join('')}</div>${MMJ.meaningHTML(s.meaning)}</details>`).join('')}
+          ${SH.map((s) => `<details><summary>${MMJ.esc(s.source || '')}</summary><div class="shloka small">${MMJ.shlokaHTML(s.lines, s.roman)}</div>${MMJ.meaningHTML(s.meaning)}</details>`).join('')}
         </div>
       </section>`;
     }

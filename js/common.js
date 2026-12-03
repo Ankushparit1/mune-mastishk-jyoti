@@ -81,6 +81,14 @@ const MMJ = (() => {
     return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
 
+  /** One shloka line with its English pronunciation underneath. */
+  function lineHTML(text, roman) {
+    return `<span class="deva">${esc(text)}</span>${roman ? `<span class="roman">${esc(roman)}</span>` : ''}`;
+  }
+  function shlokaHTML(lines, roman) {
+    return (lines || []).map((l, i) => `<div class="sl-line">${lineHTML(l, roman && roman[i])}</div>`).join('');
+  }
+
   const LANG = { en: 'English', mr: 'मराठी', hi: 'हिन्दी', sa: 'संस्कृत' };
   function meaningHTML(m) {
     if (!m) return '';
@@ -167,5 +175,5 @@ const MMJ = (() => {
     return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
   }
 
-  return { BROKERS, params, brokerUrl, rid, roomCode, topics, connectAny, connectFixed, esc, meaningHTML, diyaSVG, unlockAudio, bell, keepAwake, fmtTime, sleep };
+  return { BROKERS, params, brokerUrl, rid, roomCode, topics, connectAny, connectFixed, esc, lineHTML, shlokaHTML, meaningHTML, diyaSVG, unlockAudio, bell, keepAwake, fmtTime, sleep };
 })();
