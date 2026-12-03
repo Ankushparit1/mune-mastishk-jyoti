@@ -89,6 +89,20 @@ const MMJ = (() => {
     return (lines || []).map((l, i) => `<div class="sl-line">${lineHTML(l, roman && roman[i])}</div>`).join('');
   }
 
+  /** End-of-game moral + quotes (from data.finale). */
+  function finaleHTML(f) {
+    if (!f) return '';
+    const moral = f.moral ? `<div class="moral"><div class="moral-head">🪔 The moral of the game</div>${meaningHTML(f.moral)}</div>` : '';
+    const quotes = (f.quotes || []).map((q) => `
+      <blockquote class="quote">
+        ${q.sa ? `<p class="q-sa">${esc(q.sa)}</p>` : ''}
+        ${q.hi ? `<p class="q-hi">“${esc(q.hi)}”</p>` : ''}
+        ${q.en ? `<p class="q-en">“${esc(q.en)}”</p>` : ''}
+        <footer>— ${esc(q.by || '')}</footer>
+      </blockquote>`).join('');
+    return `<section class="card finale-msg">${moral}${quotes}</section>`;
+  }
+
   const LANG = { en: 'English', mr: 'मराठी', hi: 'हिन्दी', sa: 'संस्कृत' };
   function meaningHTML(m) {
     if (!m) return '';
@@ -175,5 +189,5 @@ const MMJ = (() => {
     return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
   }
 
-  return { BROKERS, params, brokerUrl, rid, roomCode, topics, connectAny, connectFixed, esc, lineHTML, shlokaHTML, meaningHTML, diyaSVG, unlockAudio, bell, keepAwake, fmtTime, sleep };
+  return { BROKERS, params, brokerUrl, rid, roomCode, topics, connectAny, connectFixed, esc, lineHTML, shlokaHTML, meaningHTML, finaleHTML, diyaSVG, unlockAudio, bell, keepAwake, fmtTime, sleep };
 })();

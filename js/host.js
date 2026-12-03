@@ -77,6 +77,7 @@
       s.isLast = G.round >= TOTAL;
     } else if (G.phase === 'finished') {
       s.history = G.history;
+      s.finale = data.finale;
     }
     return s;
   }
@@ -257,6 +258,7 @@
         <div class="diya-wrap huge">${MMJ.diyaSVG(100, { full: true })}</div>
         <h1 class="mantra">तमसो मा ज्योतिर्गमय</h1>
         <p class="subtitle">Lead us from darkness to light — the Jyoti of knowledge is lit for everyone.</p>
+        ${MMJ.finaleHTML(data.finale)}
         <div class="finale-grid">
           <div class="card"><h3>Readers of the light</h3>
             <ol class="board">${board.map((p) => `<li><span>${MMJ.esc(p.name)}</span><span>${'🪔'.repeat(p.wins) || '—'}</span></li>`).join('')}</ol></div>

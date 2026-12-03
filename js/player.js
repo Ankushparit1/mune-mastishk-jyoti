@@ -174,6 +174,7 @@
           <h1 class="mantra">तमसो मा ज्योतिर्गमय</h1>
           <p class="subtitle">Lead us from darkness to light.</p>
           <p>The Jyoti of knowledge is lit — for everyone.</p>
+          ${MMJ.finaleHTML(s.finale)}
           <div class="card"><p>Thank you, <b>${MMJ.esc(me.name)}</b> 🙏</p>
           ${myWins ? `<p>You read the meaning <b>${myWins}</b> time${myWins > 1 ? 's' : ''} ${'🪔'.repeat(myWins)}</p>` : '<p>You helped keep the lamp burning 🪔</p>'}</div>
         </section>`;
