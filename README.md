@@ -4,6 +4,11 @@ A live *bauddhik* (intellectual) game for adults. Up to **20 players** play at t
 
 **Mune** (the sage's shloka) → **Mastishk** (the mind arranges it) → **Jyoti** (the light of knowledge is shared)
 
+## ▶ Play
+
+- **Host / projector:** https://ankushparit1.github.io/mune-mastishk-jyoti/host.html
+- **Players:** scan the QR code shown on the host screen
+
 ## How to play
 
 1. The organiser opens **`host.html`** on a laptop connected to a projector or TV. A phone also works.
