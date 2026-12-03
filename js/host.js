@@ -268,6 +268,7 @@
       </section>`;
     }
     app.innerHTML = html;
+    $('#endGameBtn').hidden = !(G.phase === 'arranging' || G.phase === 'reveal');
 
     if (G.phase === 'lobby') {
       new QRCode($('#qr'), { text: playerURL(), width: 260, height: 260, colorDark: '#1a0f0a', colorLight: '#fff8ec', correctLevel: QRCode.CorrectLevel.M });
@@ -280,6 +281,12 @@
       if (p && confirm(`Remove ${p.name} from the game?`)) { delete G.players[el.dataset.pid]; save(); publish(); render(); }
     });
   }
+
+  $('#endGameBtn').onclick = () => {
+    if (!confirm('End the game now? The Jyoti will be lit and the final screen shown on every phone.')) return;
+    MMJ.unlockAudio();
+    finish();
+  };
 
   $('#newGameBtn').onclick = () => {
     if (!confirm('Start a brand new game? The current room and progress will be cleared.')) return;
